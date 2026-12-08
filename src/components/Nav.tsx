@@ -14,7 +14,8 @@ const links = [
   { href: "#contact", label: "Contact" },
 ];
 
-export default function Nav() {
+export default function Nav({ home = true }: { home?: boolean }) {
+  const base = home ? "" : "/";
   const { scrollY, scrollYProgress } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -40,7 +41,7 @@ export default function Nav() {
               : "border-transparent bg-transparent"
           )}
         >
-          <a href="#top" className="group flex items-center gap-2 font-display font-semibold text-white">
+          <a href={home ? "#top" : "/"} className="group flex items-center gap-2 font-display font-semibold text-white">
             <span className="relative h-9 w-9 overflow-hidden rounded-full bg-gradient-to-br from-emerald-400 to-violet-500 p-[2px] transition-transform group-hover:scale-110">
               <Image
                 src="/profile-card.jpg"
@@ -56,7 +57,7 @@ export default function Nav() {
             {links.map((l) => (
               <li key={l.href}>
                 <a
-                  href={l.href}
+                  href={base + l.href}
                   className="rounded-lg px-3 py-1.5 text-sm text-zinc-400 transition-colors hover:bg-white/5 hover:text-white"
                 >
                   {l.label}
@@ -65,7 +66,7 @@ export default function Nav() {
             ))}
           </ul>
           <a
-            href="#contact"
+            href={base + "#contact"}
             className="hidden rounded-lg bg-white px-4 py-1.5 text-sm font-medium text-black transition hover:bg-emerald-300 md:inline-block"
           >
             Hire me
@@ -90,7 +91,7 @@ export default function Nav() {
             {links.map((l) => (
               <a
                 key={l.href}
-                href={l.href}
+                href={base + l.href}
                 onClick={() => setOpen(false)}
                 className="block rounded-lg px-4 py-3 text-zinc-300 hover:bg-white/5 hover:text-white"
               >

@@ -112,6 +112,7 @@ export const projects = [
     tech: ["Next.js", "NestJS", "Python", "OCR", "RAG", "LLMs", "Supabase", "MongoDB", "AWS"],
     accent: "from-emerald-400 to-cyan-400",
     featured: true,
+    caseStudy: "/work/credup",
   },
   {
     name: "ResilienceOS",

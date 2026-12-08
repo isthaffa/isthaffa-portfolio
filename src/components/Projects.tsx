@@ -2,7 +2,8 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
-import { Sparkles } from "lucide-react";
+import { ArrowUpRight, Sparkles } from "lucide-react";
+import Link from "next/link";
 import { projects } from "@/data/profile";
 import { SectionHeading } from "./Reveal";
 
@@ -59,6 +60,15 @@ function ProjectCard({
                 </span>
               ))}
             </div>
+            {p.caseStudy && (
+              <Link
+                href={p.caseStudy}
+                className="group mt-7 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-medium text-black transition hover:bg-emerald-300"
+              >
+                Read the case study
+                <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </Link>
+            )}
           </div>
 
           <div className="rounded-3xl border border-white/5 bg-black/40 p-6">
